@@ -1,0 +1,9 @@
+*{-webkit-text-size-adjust:100%}
+#tabs button:not(:last-child)::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px;background:linear-gradient(#4b8bbe 50%,#ffd43b 50%)}
+#con::before{content:"▶ Console";display:block;color:var(--mu);border-bottom:1px solid var(--bar);margin-bottom:6px;font-weight:700}
+#sug .go{background:#499c54;color:#fff;font-weight:700}
+.light #tabs .on{color:#000}
+.light #sug,.light #num{background:#e9ebef}
+.light #sug .tip{color:#0033b3}
+.light #sug .go,.light #sug .fix{color:#fff}
+.light .k{color:#0033b3}.light .n{color:#1750eb}

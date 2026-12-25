@@ -1,1 +1,2 @@
-MENUS.learn=()=>{for(const k of EX){line();add(k+'.py',()=>example(k),dlg.lastChild)}};
+const NOMES={ola:'Olá, mundo',nome:'Perguntar o nome',soma:'Somar dois números',idade:'Maior de idade',tabuada:'Tabuada',listas:'Listas e média',funcao:'Funções',adivinhe:'Jogo de adivinhar',pares:'Números pares',contagem:'Contagem regressiva',dicionario:'Dicionário',palindromo:'Palíndromo',classe:'Classes',erros:'Tratar erros'};
+MENUS.learn=()=>{titulo('Exemplos');for(const k of EX){const d=line();d.className='l card';btn('',()=>example(k),d).append(NOMES[k]||k,small(k+'.py'))}};

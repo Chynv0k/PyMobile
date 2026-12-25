@@ -1,0 +1,14 @@
+dialog svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.tit{margin:2px 0 12px;font-size:22px;text-align:center}
+dialog .card{align-items:center;background:var(--ed);border:1px solid #8884;border-radius:16px;padding:4px 6px;margin:8px 0}
+dialog .card.on{border-color:#4a88c7;box-shadow:inset 4px 0 #4a88c7}
+.card button{background:transparent;min-width:42px}
+dialog .card button:first-child{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis}
+small{display:block;color:var(--mu);font-size:12px}
+.card .red{color:#ff6b68}
+dialog .acoes{margin-top:14px}
+dialog .acoes button:is(button,:first-child){flex:1;display:flex;gap:6px;justify-content:center;align-items:center;padding:12px 6px}
+dialog .acoes .ok,details .ok{background:#499c54;color:#fff}
+dialog .acoes .danger{background:#c75450;color:#fff}
+details{background:var(--ed);border:1px solid #8884;border-radius:14px;padding:12px;margin:8px 0}
+summary{font-weight:700}details button{width:100%}

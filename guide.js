@@ -1,2 +1,2 @@
-const GUIA=[['Mostrar na tela','print() escreve no console.','ola'],['Perguntar','input() espera sua resposta.','nome'],['Decidir','if e else escolhem o caminho.','idade'],['Repetir','for repete um bloco.','tabuada'],['Criar função','def guarda um bloco para reusar.','funcao']];
-btn('Guia',()=>{dlg.innerHTML='';for(const [t,d,n] of GUIA){const h=document.createElement('h3'),p=document.createElement('p');h.textContent=t;p.textContent=d;dlg.append(h,p);btn('Testar',()=>example(n),dlg)}btn('Fechar',()=>dlg.close(),dlg);dlg.showModal()},$('#run').parentNode);
+MENUS.guide=()=>{titulo('Guia de Python');for(const [t,d,c] of GUIA){const [x,s,p,pre]=['details','summary','p','pre'].map(n=>document.createElement(n));s.textContent=t;p.textContent=d;pre.textContent=c;x.append(s,p,pre);btn('Testar no editor',()=>create(c+'\n','guia'),x).className='ok';dlg.append(x)}};
+btn('📖 Guia',()=>show('guide'),$('#run').parentNode);

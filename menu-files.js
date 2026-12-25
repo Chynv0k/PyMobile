@@ -1,2 +1,5 @@
-MENUS.files=()=>{for(const n in S.files){const d=line();add(n,()=>{dlg.close();open(n)},d);add('Renomear',()=>{const x=fileName(prompt('Novo nome:',n));if(!x||x in S.files)return;S.files[x]=S.files[n];delete S.files[n];if(S.cur===n)S.cur=x;open(S.cur);show('files')},d);add('Apagar',()=>{if(Object.keys(S.files).length<2||!confirm('Apagar '+n+'?'))return;delete S.files[n];open(S.cur===n?Object.keys(S.files)[0]:S.cur);show('files')},d)}
-const d=line();add('Importar',()=>$('#imp').click(),d);add('Exportar atual',share,d)};
+MENUS.files=()=>{titulo('Arquivos');
+for(const n in S.files){const d=line();d.className='l card'+(n===S.cur?' on':'');
+btn('',()=>{dlg.close();open(n)},d).append(n,small(`${S.files[n].split('\n').length} linhas`));
+iconBtn('edit','',()=>renomear(n),d);iconBtn('trash','',()=>apagar(n),d).className='red'}
+const d=line();d.className='l acoes';iconBtn('plus','Novo',novo,d);iconBtn('up','Importar',()=>$('#imp').click(),d);iconBtn('down','Exportar',share,d)};

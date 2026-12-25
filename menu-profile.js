@@ -1,7 +1,9 @@
 MENUS.me=()=>{
-const f=document.createElement('div'),n=document.createElement('h2'),i=document.createElement('input'),p=document.createElement('p');
-f.id='foto';f.tabIndex=0;if(S.photo)f.style.backgroundImage=`url(${S.photo})`;else f.textContent='👤';f.onclick=()=>$('#pic').click();
-n.textContent=S.name||'Seu nome';i.placeholder='Escreva seu nome';i.value=S.name;
-i.oninput=()=>{S.name=i.value;n.textContent=S.name||'Seu nome';save();look()};
-p.textContent=`${S.runs} execuções, ${Object.keys(S.files).length} arquivos`;
-dlg.append(f,n,i,p);add('Escolher foto da galeria',()=>$('#pic').click())};
+const el=(t,p)=>Object.assign(document.createElement(t),p);
+const f=el('div',{id:'foto',tabIndex:0,title:'Trocar foto',onclick:()=>$('#pic').click()}),n=el('h2'),i=el('input',{placeholder:'Escreva seu nome',value:S.name,maxLength:30}),t=el('div',{className:'seg'});
+if(S.photo)f.style.backgroundImage=`url(${S.photo})`;else f.append(el('span',{textContent:'👤'}));
+const upd=()=>n.textContent=S.name||'Seu nome';upd();
+i.oninput=()=>{S.name=i.value;upd();save();look()};
+dlg.append(f,n,el('p',{textContent:'Toque na foto para trocar'}),i,t);
+for(const [txt,light] of [['🌙 Escuro',false],['☀️ Claro',true]]){const b=add(txt,()=>{S.light=light;save();look();show('me')},t);if(!!S.light===light)b.className='on'}
+add('Pronto',()=>dlg.close()).className='ok'};
