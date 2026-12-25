@@ -1,6 +1,6 @@
 #sug{justify-content:flex-end;min-height:44px;padding:4px 10px;background:var(--gut)}
 #sug button{font:600 13px system-ui;padding:8px 14px}
-#sug #seta{min-width:46px;font-size:17px;color:#4a88c7}
+#sug #seta{min-width:46px;font-size:17px;color:#3574f0}
 .gh{color:#7a7e85;font-style:italic}
 .tabk{display:inline-block;margin-left:8px;padding:0 6px;font:600 11px/1.6 system-ui;border:1px solid #8888;border-radius:5px;color:#9aa0a6;vertical-align:1px}
 header,#tabs,#keys,#sug,#nav,dialog,#pop{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
