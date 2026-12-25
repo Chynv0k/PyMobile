@@ -1,0 +1,31 @@
+PyMobile — pacote PWA
+
+Inclui:
+- Editor de código simples com numeração de linhas e indentação automática.
+- Atalhos úteis no teclado mobile.
+- Execução Python no navegador via Pyodide.
+- Console, mensagens de erro e input().
+- Projetos múltiplos com salvamento automático no armazenamento local do navegador.
+- Importar e exportar arquivos .py.
+- Exemplos prontos.
+- Ícone e manifesto para instalar como PWA.
+
+Limites honestos desta versão:
+- Os projetos ficam salvos no aparelho/navegador. A sincronização na nuvem entre aparelhos NÃO está implementada.
+- input() usa a caixa de diálogo do navegador.
+- O primeiro carregamento do interpretador Python requer internet.
+- Nem todo pacote Python é compatível com Pyodide.
+- O pacote precisa ser hospedado em HTTPS para instalação PWA pelo Safari.
+
+Publicação pelo GitHub Pages:
+1. Extraia o ZIP.
+2. Entre em https://github.com e crie/acesse uma conta.
+3. Crie um repositório público chamado pymobile.
+4. Envie todos os arquivos deste pacote para a raiz do repositório.
+5. Abra Settings > Pages.
+6. Em Build and deployment, selecione Deploy from a branch, branch main e pasta /(root), depois Save.
+7. Aguarde o endereço publicado.
+8. No iPhone, abra o link no Safari > Compartilhar > Adicionar à Tela de Início.
+
+Depois de publicar:
+- Se atualizar os arquivos, pode ser necessário fechar e reabrir o PWA para atualizar o cache.
