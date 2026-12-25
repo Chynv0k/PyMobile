@@ -1,1 +1,2 @@
-#keys [data-k='"'],#keys [data-k="'"]{min-width:40px;font-weight:600}
+#keys [data-k='"']{min-width:56px;font-size:21px;font-weight:700;color:#ffc66d;border:1px solid #ffc66d}
+.light #keys [data-k='"']{color:#8a5a00}
