@@ -1,20 +1,32 @@
-const SN=[['print','print("|")'],['input','input("|")'],['name = input','name = input("|")'],['int','int(|)'],['int_input','int(input("|"))'],['float','float(|)'],['str','str(|)'],['len','len(|)'],['range','range(|)'],['if','if |:'],['elif','elif |:'],['else','else:'],['for','for i in range(|):'],['while','while |:'],['def','def |():'],['return','return '],['import','import '],['break','break'],['True','True'],['False','False'],['sum','sum(|)'],['append','append(|)']];
 const bar=document.createElement('div');bar.id='sug';bar.className='row';$('#code').before(bar);
-let first=null;
-function put(t,del=0){const a=ed.selectionStart-del,i=t.indexOf('|');ed.setSelectionRange(a,ed.selectionEnd);type(t.replace('|',''));if(i>=0)ed.setSelectionRange(a+i,a+i);suggest()}
-function quotes(){const s=ed.selectionStart,e=ed.selectionEnd;if(e>s)return type(`"${ed.value.slice(s,e)}"`);
-const m=ed.value.slice(0,s).match(/\(([^()"'=+,\n]+)$/);if(m)put(`"${m[1]}"`,m[1].length);else put('"|"')}
-function suggest(){const before=ed.value.slice(0,ed.selectionStart).split('\n').pop(),word=before.match(/[A-Za-z_]\w*$/)?.[0]||'';
-const vars=[...new Set([...ed.value.matchAll(/^\s*([A-Za-z_]\w*)\s*=(?!=)/gm),...ed.value.matchAll(/def (\w+)/g)].map(m=>m[1]))].map(v=>[v,v]);
-const list=word?[...SN,...vars].filter(([k,t])=>k.startsWith(word)&&t!==word):!before.trim()?SN.filter(([k])=>/^(print|input|name|if|for|while|def)/.test(k)):vars;
-first=word&&list[0]?[list[0][1],word.length]:null;
-bar.innerHTML='';
-const b=(t,fn,c)=>{const x=btn(t,fn,bar);x.onmousedown=x.onpointerdown=e=>e.preventDefault();x.className=c};
-if(/[fF]("[^"]*|'[^']*)$/.test(before)){const br=/\{\w*$/.test(before);if(!br)b('{ } chaves',()=>put('{|}'),'go');for(const [v] of vars)b(br?v:`{${v}}`,()=>br?put(v,word.length):put(`{${v}}`),'tip');b('sair →',()=>{const p=ed.selectionStart+1;ed.focus();ed.setSelectionRange(p,p);suggest()},'');first=null;return}
-if(/\($/.test(before)){b('" "  colocar aspas',quotes,'go');b('f" "',()=>put('f"|"'),'tip')}else b('" " aspas',quotes,'fix');b('( )',()=>put('(|)'),'fix');
-for(const [k,t] of list.slice(0,8))b(t.replace('|',''),()=>put(t,word.length),'tip');
-b('sair →',()=>{const p=ed.selectionStart+1;ed.focus();ed.setSelectionRange(p,p);suggest()},'')}
-document.addEventListener('selectionchange',()=>{if(document.activeElement===ed)suggest()});
-for(const n of ['input','focus','click'])ed.addEventListener(n,suggest);
-ed.addEventListener('keydown',e=>{if(e.key==='Tab'&&first){e.preventDefault();e.stopImmediatePropagation();put(...first)}},true);
-suggest();
+const nb=(t,fn,id)=>{const b=btn(t,fn,bar);b.id=id;b.onpointerdown=b.onmousedown=e=>e.preventDefault();return b};
+nb('Limpar comando',()=>{const v=ed.value,p=ed.selectionStart,a=v.slice(0,p).lastIndexOf('\n')+1;let z=v.indexOf('\n',p);if(z<0)z=v.length;if(z>a){ed.focus();ed.setSelectionRange(a,z);document.execCommand('delete')}},'limpar');
+const seta=nb('',()=>{S.dicas=S.dicas===false;save();ghost()},'seta');
+const MOD=['print("Hello, World!")','name = input("Digite seu nome: ")','nome = input("Digite seu nome: ")','n1 = int(input("Digite um número: "))','n2 = int(input("Digite outro número: "))','num = int(input("Digite um número: "))','idade = int(input("Digite sua idade: "))','input("Digite algo: ")','int(input("Digite um número: "))','float(input("Digite um valor: "))','if idade >= 18:','elif idade >= 12:','else:','for i in range(1, 11):','while True:','def saudacao(nome):','return ','import random','lista = [1, 2, 3]','break','continue'];
+let sug=null;
+function calc(){const v=ed.value,p=ed.selectionStart;if(p!==ed.selectionEnd)return;
+const a=v.slice(0,p).lastIndexOf('\n')+1,linha=v.slice(a,p),resto=v.slice(p).split('\n')[0];
+if(!/^[)\]}"']*$/.test(resto))return;
+const ind=linha.match(/^ */)[0],txt=linha.slice(ind.length);if(!txt||txt[0]==='#')return;
+const antes=v.slice(0,a),vars=[...new Set([...antes.matchAll(/^ *([A-Za-z_]\w*) *=(?!=)/gm),...antes.matchAll(/def (\w+)/g)].map(m=>m[1]))],tem=x=>vars.includes(x),din=[];
+if(tem('n1')&&tem('n2'))din.push(tem('soma')?'print(f"A soma entre {n1} e {n2} é {soma}")':'soma = n1 + n2');
+if(tem('nome'))din.push('print(f"Olá, {nome}!")');
+const m=[...din,...MOD.filter(x=>!tem(x.match(/^(\w+) =/)?.[1])),...[...vars].reverse().map(x=>`print(${x})`)].find(x=>x.startsWith(txt)&&x!==txt&&x!==txt+resto);
+if(m){const r=m.slice(txt.length);return{de:a+ind.length,ate:p+resto.length,novo:m,ver:resto&&r.endsWith(resto)?r.slice(0,-resto.length):r}}
+const w=txt.match(/[A-Za-z_]\w*$/)?.[0];if(!w||(txt.match(/["']/g)||[]).length%2&&!/\{\w*$/.test(txt))return;
+const c=[...vars,'print()','input()','int()','float()','str()','len()','range()','True','False','None'].find(c=>c.startsWith(w)&&c!==w&&c!==w+'()');
+if(c)return{de:p-w.length,ate:p,novo:c,ver:c.slice(w.length)}}
+function ghost(){document.querySelectorAll('.gh,.tabk').forEach(e=>e.remove());document.querySelectorAll('.ln[style]').forEach(e=>e.removeAttribute('style'));
+const on=S.dicas!==false;seta.textContent=on?'▸':'◂';seta.ariaLabel=on?'Fechar sugestões':'Abrir sugestões';
+sug=on&&document.activeElement===ed?calc():null;if(!sug||!sug.ver)return;
+const b=ed.value.slice(0,ed.selectionStart).split('\n'),ln=$('#hl').children[b.length-1];let col=b.pop().length,n;
+const w=document.createTreeWalker(ln,4);while((n=w.nextNode())&&col>n.length)col-=n.length;if(!n)return;
+const h=ln.offsetHeight,r=document.createRange(),f=document.createDocumentFragment();r.setStart(n,col);
+for(const[c,t]of[['gh',sug.ver],['tabk','Tab']]){const s=document.createElement('span');s.className=c;s.textContent=t;f.append(s)}
+r.insertNode(f);ln.style.marginBottom=h-ln.offsetHeight+'px'}
+function aceitar(){const s=sug;if(!s)return;ed.focus();ed.setSelectionRange(s.de,s.ate);type(s.novo);if(s.novo.endsWith('()')){const p=ed.selectionStart-1;ed.setSelectionRange(p,p)}}
+function usarTab(){if(sug&&sug.ver)return aceitar();const p=ed.selectionStart;if(p===ed.selectionEnd&&/[)\]}"']/.test(ed.value[p]||'x')){ed.focus();ed.setSelectionRange(p+1,p+1)}else type('    ')}
+for(const ev of['touchstart','mousedown'])ed.addEventListener(ev,e=>{const q=e.touches?.[0]||e;if([...document.querySelectorAll('.gh,.tabk')].some(el=>[...el.getClientRects()].some(r=>q.clientX>=r.left-4&&q.clientX<=r.right+4&&q.clientY>=r.top-4&&q.clientY<=r.bottom+4))){e.preventDefault();aceitar()}},{passive:false});
+document.addEventListener('selectionchange',()=>{if(document.activeElement===ed)ghost()});
+for(const n of['focus','blur'])ed.addEventListener(n,ghost);
+ghost();

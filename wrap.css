@@ -1,6 +1,6 @@
 :root{--gut:#313335}.light{--gut:#e9ebef}
 #code{background:linear-gradient(90deg,var(--gut) 40px,var(--ed) 40px)}
-#code>#hl,#code>#ed{left:0;width:100%;padding:8px 8px 48px 48px;white-space:break-spaces;word-break:break-all;overflow-x:hidden;scrollbar-width:none}
+#code>#hl,#code>#ed{left:0;width:100%;padding:8px 4px 48px 48px;white-space:break-spaces;word-break:break-all;overflow-x:hidden;scrollbar-width:none}
 #code>#hl{overflow:hidden;background:transparent;counter-reset:l}
 .ln{position:relative;counter-increment:l;min-height:1.5em}
 .ln::before{content:counter(l);position:absolute;right:100%;margin-right:14px;color:#777}
