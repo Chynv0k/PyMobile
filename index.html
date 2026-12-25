@@ -1,196 +1,71 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#081326">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="PyMobile">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>PyMobile</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101a2e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PyMobile">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>PyMobile</title>
 <style>
-:root{color-scheme:dark;--bg:#081326;--panel:#101f35;--line:#2b4260;--text:#edf5ff;--muted:#9db0c9;--accent:#168cbd;--green:#159765;--editor:#07101f}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{max-width:960px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;gap:10px;margin-bottom:13px}.brandicon{width:48px;height:48px;border-radius:13px;object-fit:cover;border:1px solid #315276}.brand{font-size:20px;font-weight:850;letter-spacing:-.4px}.sub{font-size:11px;color:var(--muted);margin-top:2px}.status{margin-left:auto;font-size:11px;color:var(--muted);text-align:right;max-width:110px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
-.row{display:flex;align-items:center;gap:8px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}
-button,select,input{font:inherit;color:var(--text)}button,select{background:#1b304b;border:1px solid var(--line);border-radius:9px;padding:10px 11px;font-size:13px;font-weight:650}button:disabled{opacity:.45}.primary{background:var(--green);border-color:var(--green);color:#fff}.grow{flex:1}.muted{color:var(--muted)}.tiny{font-size:11px}
-select{min-width:0;max-width:100%;flex:1}
-.editorwrap{display:flex;align-items:stretch;background:var(--editor);border:1px solid #304762;border-radius:10px;overflow:hidden}
-#gutter{width:36px;flex:0 0 36px;padding:13px 7px 13px 0;text-align:right;color:#617a99;background:#0b1729;font:13px/1.7 ui-monospace,monospace;white-space:pre;overflow:hidden;user-select:none}
-textarea#editor{display:block;flex:1;width:100%;min-width:0;min-height:280px;resize:vertical;border:0;background:transparent;color:#e4efff;padding:13px 10px;font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;outline:none;tab-size:4;white-space:pre;overflow:auto}
-.toolbar{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}.toolbar button{flex:0 0 auto;padding:8px 11px;font-family:ui-monospace,monospace}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.actions button{flex:1}
-#console{background:#050d19;border:1px solid #304762;border-radius:10px;min-height:118px;max-height:300px;overflow:auto;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 ui-monospace,monospace;color:#d4e5f8}
-#inputPanel{display:none;margin-top:9px;padding:10px;border:1px solid #426184;border-radius:10px}
-#inputPrompt{font-size:13px;margin-bottom:7px;white-space:pre-wrap}
-#inputValue{width:100%;padding:11px;border-radius:8px;border:1px solid #45617f;background:#0a1728;color:white;font-size:16px;margin-bottom:7px}
-.examples{display:flex;gap:6px;flex-wrap:wrap}.examples button{font-size:12px;padding:8px 10px}
-label.filebtn{display:inline-block;background:#1b304b;border:1px solid var(--line);border-radius:9px;padding:10px 11px;font-size:13px;font-weight:650}
-#fileImport{display:none}.hint{font-size:11px;color:var(--muted);line-height:1.5}.save{font-size:11px;color:#8be0b8}
-.logoPreview{width:100%;max-height:170px;object-fit:contain;object-position:left center;border-radius:10px}
-</style>
-</head>
-<body>
-<main>
-<header>
- <img class="brandicon" src="icon-192.png" alt="PyMobile logo">
- <div><div class="brand">PyMobile</div><div class="sub">Seu espaço para programar em Python</div></div>
- <div class="status" id="pythonStatus">Preparando Python…</div>
-</header>
-
-<section class="panel">
- <div class="row between wrap" style="margin-bottom:9px">
-  <strong style="font-size:14px">Meus projetos</strong><span id="saveState" class="save">Salvamento automático</span>
- </div>
- <div class="row wrap">
-  <select id="projectSelect" aria-label="Selecionar projeto"></select>
-  <button id="newProject">＋ Novo</button>
- </div>
- <div class="row wrap" style="margin-top:8px">
-  <button id="renameProject">Renomear</button><button id="deleteProject">Excluir</button>
-  <button id="downloadFile">Exportar .py</button>
-  <label class="filebtn" for="fileImport">Importar .py</label><input id="fileImport" type="file" accept=".py,text/plain">
- </div>
+:root{color-scheme:dark;--bg:#0b1425;--panel:#142139;--panel2:#1b2c48;--line:#2d4263;--text:#eff5ff;--muted:#9eafc9;--accent:#5b9cff;--good:#27b879;--bad:#ed5c69;--editor:#07101e;--shadow:0 10px 28px #0003}
+:root[data-theme="light"]{color-scheme:light;--bg:#eef3fb;--panel:#fff;--panel2:#e8eff9;--line:#d1dceb;--text:#17243a;--muted:#61728d;--accent:#246fe5;--good:#168b5a;--bad:#d83d50;--editor:#f7f9fd;--shadow:0 8px 24px #23395b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-weight:700;cursor:pointer}button:disabled{opacity:.45}.primary{background:var(--accent);border-color:var(--accent);color:white}.good{background:var(--good);border-color:var(--good);color:white}.danger{color:var(--bad)}main{max-width:980px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 13px calc(90px + env(safe-area-inset-bottom))}.top{display:flex;align-items:center;gap:11px;margin-bottom:14px}.brand{font-size:21px;font-weight:900;display:flex;align-items:center;gap:5px}.python-mark{width:19px;height:19px;display:inline-flex;vertical-align:middle}.python-mark svg{width:100%;height:100%}.sub,.muted,.hint{color:var(--muted)}.sub{font-size:12px}.topright{margin-left:auto;text-align:right;font-size:12px;color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;box-shadow:var(--shadow)}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}.tiny{font-size:12px}.hint{font-size:12px;line-height:1.55}.hidden{display:none!important}.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 5px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(15px)}.nav button{border:0;background:transparent;padding:8px 5px;min-width:58px;font-size:11px;color:var(--muted)}.nav button.active{color:var(--accent);background:var(--panel2);border-radius:12px}.nav span{display:block;font-size:19px;margin-bottom:2px}.view{display:none}.view.active{display:block}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--panel2);padding:12px;border-radius:13px;text-align:center}.stat strong{display:block;font-size:20px}.stat small{color:var(--muted)}.progress{height:9px;background:var(--panel2);border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--good);width:0}.level{border-left:5px solid var(--level);padding:12px;background:var(--panel2);border-radius:12px;margin:9px 0}.level small{color:var(--muted)}.lesson{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:13px;margin:8px 0;background:var(--panel2)}.lesson .num{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--level);color:#fff;font-weight:900}.lesson button{margin-left:auto}.editorwrap{display:flex;background:var(--editor);border:1px solid var(--line);border-radius:12px;overflow:hidden}.gutter{padding:13px 8px;color:var(--muted);background:var(--panel2);font:13px/1.65 ui-monospace,monospace;text-align:right;white-space:pre}.editor{width:100%;min-height:245px;resize:vertical;background:transparent;border:0;outline:0;padding:13px;color:var(--text);font:14px/1.65 ui-monospace,monospace;tab-size:4}.console{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--editor);border:1px solid var(--line);padding:12px;border-radius:12px;min-height:85px;font:13px/1.6 ui-monospace,monospace}.feedback{padding:11px;border-radius:12px;margin-top:10px;font-weight:650}.feedback.ok{background:#168b5a22;color:var(--good);border:1px solid var(--good)}.feedback.err{background:#d83d5022;color:var(--bad);border:1px solid var(--bad)}input,select{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:11px;min-width:0}.mascot{display:flex;gap:12px;align-items:center}.bot{width:62px;height:62px;border-radius:20px;background:linear-gradient(145deg,#66c8ff,#5c73ed);display:grid;place-items:center;font-size:34px;flex:none}.bubble{background:var(--panel2);border-radius:15px;padding:12px;line-height:1.4}.avatar{width:110px;height:110px;border-radius:30px;background:var(--panel2);display:grid;place-items:center;font-size:58px;border:2px solid var(--line);margin:auto}.shopitem{display:flex;align-items:center;gap:10px;padding:10px;background:var(--panel2);border-radius:12px;margin:8px 0}.shopitem button{margin-left:auto}.tag{font-size:11px;padding:4px 8px;border-radius:20px;background:var(--panel2);color:var(--muted)}.toolbar{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:thin;-webkit-overflow-scrolling:touch}.toolbar button{flex:none;font-family:monospace;min-width:42px;padding:10px 12px}.toolbar-label{font-size:11px;color:var(--muted);margin-top:8px}.editor-help{font-size:12px;color:var(--muted);line-height:1.45;margin:5px 0 2px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}@media(min-width:720px){main{padding-left:22px;padding-right:22px}.editor{min-height:360px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+</style></head>
+<body><main>
+<header class="top"><div><div class="brand"><span>Py</span><span class="python-mark" aria-label="Python"><svg viewBox="0 0 32 32" role="img"><path fill="#3776AB" d="M15.8 2C8 2 8.5 5.4 8.5 5.4v4.1h7.5v1.3H5.5S2 10.4 2 18.2s3.1 7.5 3.1 7.5h3.7v-5.1s-.2-3.1 3-3.1h9.4s2.9 0 2.9-2.9V5.8S24.5 2 15.8 2zm-4.1 2.7a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z"/><path fill="#FFD43B" d="M16.2 30c7.8 0 7.3-3.4 7.3-3.4v-4.1H16v-1.3h10.5s3.5.4 3.5-7.4-3.1-7.5-3.1-7.5h-3.7v5.1s.2 3.1-3 3.1h-9.4s-2.9 0-2.9 2.9v8.8S7.5 30 16.2 30zm4.1-2.7a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8z"/></svg></span><span>Mobile</span></div><div class="sub">Aprenda Python. Crie. Evolua.</div></div><div class="topright"><div id="pythonStatus">Carregando Python…</div><strong id="topXP">0 XP</strong></div></header>
+<section id="home" class="view active">
+ <div class="panel mascot"><div class="bot">🤖</div><div class="grow"><strong>Oi! Eu sou o Byte 👋</strong><div class="bubble" id="mascotText">Bora aprender programação? Cada desafio concluído aumenta seu XP!</div></div></div>
+ <div class="panel"><div class="row between"><h2>Seu progresso</h2><span class="tag" id="levelTag">Nível 1</span></div><div class="statgrid"><div class="stat"><strong id="xpStat">0</strong><small>XP</small></div><div class="stat"><strong id="coinStat">0</strong><small>Moedas</small></div><div class="stat"><strong id="doneStat">0</strong><small>Etapas</small></div></div><p class="hint" id="nextLevelText">Próximo nível: 100 XP</p><div class="progress"><i id="xpBar"></i></div></div>
+ <div class="panel"><h2>Trilhas de programação</h2><div id="trackList"></div></div>
+ <div class="panel"><div class="row between"><h2>Desafio rápido</h2><span class="tag">+15 XP</span></div><p id="quickQuestion">Qual comando mostra uma mensagem na tela?</p><div id="quickOptions" class="row wrap"></div><div id="quickFeedback"></div></div>
 </section>
-
-<section class="panel">
- <div class="row between" style="margin-bottom:9px">
-  <strong style="font-size:14px" id="fileTitle">main.py</strong><span class="muted tiny">Python 3</span>
- </div>
- <div class="editorwrap">
-  <div id="gutter">1</div>
-  <textarea id="editor" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Editor de código Python">nome = input("Qual é o seu nome? ")
-print(f"Olá, {nome}! Bem-vindo ao PyMobile.")</textarea>
- </div>
- <div class="toolbar" aria-label="Atalhos Python">
-  <button data-insert="    ">⇥ Tab</button><button data-insert="()">()</button><button data-insert="[]">[]</button>
-  <button data-insert="{}">{}</button><button data-insert="&quot;&quot;">""</button><button data-insert="''">''</button>
-  <button data-insert=":">:</button><button data-insert="=">=</button><button data-insert="==">==</button>
- </div>
- <div class="actions">
-  <button class="primary grow" id="runButton" disabled>▶ Executar</button><button id="clearOutput">Limpar console</button>
- </div>
-</section>
-
-<section class="panel">
- <div class="row between" style="margin-bottom:9px">
-  <strong style="font-size:14px">Console</strong><span id="executionStatus" class="muted tiny">Aguardando</span>
- </div>
- <div id="console" aria-live="polite">Bem-vindo ao PyMobile.
-Escreva seu código e toque em Executar.</div>
- <div id="inputPanel">
-  <div id="inputPrompt"></div><input id="inputValue" type="text" placeholder="Digite sua resposta…">
-  <button class="primary" id="sendInput">Enviar resposta</button>
- </div>
-</section>
-
-<section class="panel">
- <strong style="font-size:14px">Comece com um exemplo</strong>
- <div class="examples" style="margin-top:9px">
-  <button data-example="hello">Hello World</button><button data-example="math">Soma</button>
-  <button data-example="input">Input</button><button data-example="condition">If / Else</button>
-  <button data-example="loop">Repetição</button><button data-example="function">Função</button>
- </div>
-</section>
-
-<section class="panel">
- <strong style="font-size:13px">Seus códigos e privacidade</strong>
- <p class="hint">Os projetos são salvos automaticamente no armazenamento deste navegador e aparelho. Para levar um código a outro dispositivo, use Exportar .py e transfira o arquivo. A sincronização entre aparelhos pela nuvem ainda não está ativada nesta versão; ela exige configurar contas, banco de dados e regras de segurança.</p>
- <p class="hint">O interpretador roda no navegador com Pyodide. A primeira inicialização precisa de internet. Bibliotecas que dependem de recursos nativos do computador podem não ser compatíveis.</p>
-</section>
-<footer class="hint" style="padding:5px 3px">PyMobile é um projeto independente de aprendizagem e não é afiliado à JetBrains ou ao PyCharm.</footer>
+<section id="learn" class="view"><div class="panel"><h2>Academia PyMobile</h2><p class="hint">Avance etapa por etapa. Os níveis mudam de cor e os desafios ficam mais completos.</p><div id="lessonList"></div></div><div class="panel" id="lessonArea"><h2 id="lessonTitle">Escolha uma etapa</h2><p id="lessonDesc" class="hint">Cada lição tem uma explicação curta e um desafio prático.</p><pre class="console" id="lessonCode">print("Olá, mundo!")</pre><div class="field"><label for="lessonAnswer">Sua resposta</label><input id="lessonAnswer" placeholder="Digite o comando ou resposta"></div><button class="primary" id="checkLesson">Verificar resposta</button><div id="lessonFeedback"></div></div></section>
+<section id="games" class="view"><div class="panel"><h2>🎮 Minigames</h2><p class="hint">Treine lógica e Python em partidas rápidas. Você ganha XP uma vez por desafio.</p><div class="level" style="--level:#24a879"><strong>Caça ao comando</strong><p>Escolha o comando que resolve o desafio.</p><div id="gameQuestion"></div><div id="gameOptions" class="row wrap"></div><div id="gameFeedback"></div></div><div class="level" style="--level:#e0a33a"><strong>Complete o código</strong><p>Qual palavra completa a estrutura abaixo?</p><pre class="console">for numero in range(3):
+    print(numero)</pre><input id="fillAnswer" placeholder="Digite a palavra-chave"><button id="checkFill" class="primary">Conferir</button><div id="fillFeedback"></div></div></div></section>
+<section id="editorView" class="view"><div class="panel"><div class="row between"><h2>Meu ambiente Python</h2><span class="tag">Python 3</span></div><div class="row wrap"><select id="projectSelect" class="grow" aria-label="Projeto"></select><button id="newProject">＋ Novo</button></div><div class="row wrap" style="margin-top:8px"><button id="renameProject">Renomear</button><button id="deleteProject">Excluir</button><button id="downloadFile">Exportar .py</button><label><input id="fileImport" type="file" accept=".py,text/plain" style="display:none"> <button id="importButton">Importar .py</button></label></div></div><div class="panel"><div class="row between"><h2 id="fileTitle">main.py</h2><span class="tag" id="saveState">Salvo</span></div><div class="editorwrap"><div class="gutter" id="gutter">1</div><textarea id="editor" class="editor" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">print("Olá, PyMobile!")</textarea></div><div class="toolbar-label">Atalhos para digitar sem procurar os símbolos no teclado:</div><div class="toolbar" aria-label="Atalhos de código"><button data-pair="print(¦)" title="print()">print()</button><button data-pair="f&quot;¦&quot;" title="F-string">f""</button><button data-pair="print(f&quot;¦&quot;)" title="print com f-string">print(f"")</button><button data-pair="print(f&quot;{¦}&quot;)" title="print com variável">f{ }</button><button data-pair="input(¦)" title="input()">input()</button><button data-pair="int(¦)" title="int()">int()</button><button data-pair="float(¦)" title="float()">float()</button><button data-pair="{¦}" title="Chaves para variável">{ }</button><button data-pair="(¦)" title="Parênteses">( )</button><button data-pair="[¦]" title="Colchetes">[ ]</button><button data-insert="&quot;">"</button><button data-insert="&#39;">'</button><button data-insert=":">:</button><button data-insert="=">=</button><button data-insert="==">==</button><button data-insert="+">+</button><button data-insert="-">−</button><button data-insert="*">*</button><button data-insert="/">/</button><button data-insert="    ">⇥ Tab</button></div><p class="editor-help">Dica: toque em <b>f""</b> para criar uma f-string e em <b>{ }</b> para inserir uma variável dentro dela. O cursor fica no lugar certo para continuar digitando.</p><div class="row"><button id="runButton" class="good grow" disabled>▶ Executar</button><button id="clearOutput">Limpar</button></div></div><div class="panel"><div class="row between"><h2>Console</h2><span class="tag" id="executionStatus">Aguardando</span></div><div id="console" class="console">Bem-vindo! Escreva seu código e toque em Executar.</div></div><p class="hint">Os projetos ficam salvos neste navegador. O interpretador Pyodide precisa de internet na primeira inicialização. Alguns módulos Python podem não funcionar no navegador.</p></section>
+<section id="profile" class="view"><div class="panel"><h2>Seu perfil</h2><div class="avatar" id="avatarPreview">🧑🏽‍💻</div><div class="field"><label>Nome de exibição</label><input id="playerName" maxlength="24" placeholder="Seu nome"></div><div class="two"><div class="field"><label>Tom de pele</label><select id="skinSelect"><option value="🏻">Claro</option><option value="🏼">Claro médio</option><option value="🏽" selected>Médio</option><option value="🏾">Escuro médio</option><option value="🏿">Escuro</option></select></div><div class="field"><label>Olhos / estilo</label><select id="faceSelect"><option value="🧑">Clássico</option><option value="👩">Olhos suaves</option><option value="🧑‍🎤">Criativo</option><option value="🧑‍🚀">Explorador</option></select></div></div><button class="primary" id="saveProfile">Salvar perfil</button><p class="hint">O avatar é uma representação ilustrada e pode ser alterado quando quiser.</p></div><div class="panel"><div class="row between"><h2>🎁 Baú diário</h2><span class="tag">Recompensas</span></div><p class="hint">Abra um baú para ganhar moedas. A recompensa é aleatória entre os itens disponíveis e moedas.</p><button class="primary" id="openChest">Abrir baú</button><div id="chestResult"></div></div><div class="panel"><h2>🛍️ Loja de itens</h2><p class="hint">Use moedas conquistadas nos desafios para personalizar seu avatar.</p><div id="shopList"></div></div><div class="panel"><h2>Preferências</h2><div class="row between"><span>Tema do aplicativo</span><button id="themeToggle">Alternar claro/escuro</button></div><p class="hint">Seu perfil, pontos, itens e projetos são armazenados localmente neste aparelho. Ainda não existe conta nem sincronização em nuvem.</p><button class="danger" id="resetProgress">Reiniciar progresso de aprendizagem</button></div></section>
 </main>
+<nav class="nav"><button class="active" data-view="home"><span>🏠</span>Início</button><button data-view="learn"><span>📚</span>Aprender</button><button data-view="games"><span>🎮</span>Jogos</button><button data-view="editorView"><span>⌨️</span>Editor</button><button data-view="profile"><span>👤</span>Perfil</button></nav>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
 <script>
-(()=>{
- const $=id=>document.getElementById(id), STORE='pymobile_projects_v3';
- const editor=$('editor'),consoleBox=$('console'),gutter=$('gutter');
- const examples={
-  hello:'print("Olá, mundo!")',
-  math:'numero_1 = int(input("Digite o primeiro número: "))\nnumero_2 = int(input("Digite o segundo número: "))\nsoma = numero_1 + numero_2\nprint(f"A soma é {soma}")',
-  input:'nome = input("Qual é o seu nome? ")\nprint(f"Olá, {nome}!")',
-  condition:'nota = float(input("Digite sua nota: "))\nif nota >= 7:\n    print("Aprovado!")\nelse:\n    print("Continue estudando!")',
-  loop:'for numero in range(1, 6):\n    print(f"Número: {numero}")',
-  function:'def saudacao(nome):\n    return f"Olá, {nome}!"\n\nprint(saudacao("Python"))'
- };
- let projects=[],activeId='',py=null,running=false,inputResolve=null;
- const starter={id:'p1',name:'Meu primeiro projeto',filename:'main.py',code:'nome = input("Qual é o seu nome? ")\nprint(f"Olá, {nome}! Bem-vindo ao PyMobile.")'};
- function write(s){consoleBox.textContent+=String(s);consoleBox.scrollTop=consoleBox.scrollHeight}
- function current(){return projects.find(p=>p.id===activeId)||projects[0]}
- function persist(){try{localStorage.setItem(STORE,JSON.stringify(projects));$('saveState').textContent='✓ Salvo neste aparelho'}catch(e){$('saveState').textContent='Falha ao salvar'}}
- function updateGutter(){const n=editor.value.split('\n').length;gutter.textContent=Array.from({length:n},(_,i)=>i+1).join('\n');gutter.scrollTop=editor.scrollTop}
- function saveEditor(){const p=current();if(p){p.code=editor.value;persist();updateGutter()}}
- function renderProjects(){const s=$('projectSelect');s.innerHTML='';projects.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;s.appendChild(o)});s.value=activeId;const p=current();if(p){editor.value=p.code;$('fileTitle').textContent=p.filename}updateGutter()}
- function safeName(s){return String(s||'Projeto').trim().replace(/[\\/:*?"<>|]/g,'-').slice(0,48)||'Projeto'}
- function insertAtCursor(text){const start=editor.selectionStart,end=editor.selectionEnd;editor.setRangeText(text,start,end,'end');editor.focus();saveEditor()}
- try{projects=JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){projects=[]}
- if(!Array.isArray(projects)||!projects.length)projects=[{...starter}];
- activeId=projects[0].id;renderProjects();persist();
- $('projectSelect').addEventListener('change',()=>{saveEditor();activeId=$('projectSelect').value;renderProjects()});
- editor.addEventListener('input',saveEditor);
- editor.addEventListener('scroll',()=>{gutter.scrollTop=editor.scrollTop});
- editor.addEventListener('keydown',e=>{
-  if(e.key==='Tab'){e.preventDefault();insertAtCursor('    ')}
-  else if(e.key==='Enter'){
-   const before=editor.value.slice(0,editor.selectionStart),line=before.split('\n').pop();
-   const indent=(line.match(/^\s*/)||[''])[0]+(/:\s*$/.test(line)?'    ':'');
-   if(indent){e.preventDefault();insertAtCursor('\n'+indent)}
-  }
- });
- document.querySelectorAll('[data-insert]').forEach(b=>b.addEventListener('click',()=>insertAtCursor(b.dataset.insert.replaceAll('&quot;','"'))));
- $('newProject').addEventListener('click',()=>{const name=prompt('Nome do projeto:','Novo projeto');if(!name)return;const id='p'+Date.now();projects.push({id,name:safeName(name),filename:'main.py',code:'# '+safeName(name)+'\n\nprint("Olá, Python!")'});activeId=id;persist();renderProjects()});
- $('renameProject').addEventListener('click',()=>{const p=current(),name=prompt('Novo nome:',p.name);if(!name)return;p.name=safeName(name);persist();renderProjects()});
- $('deleteProject').addEventListener('click',()=>{if(projects.length<2){alert('Você precisa manter pelo menos um projeto.');return}const p=current();if(!confirm('Excluir '+p.name+'?'))return;projects=projects.filter(x=>x.id!==activeId);activeId=projects[0].id;persist();renderProjects()});
- $('downloadFile').addEventListener('click',()=>{saveEditor();const p=current(),blob=new Blob([editor.value],{type:'text/x-python;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=p.filename||'main.py';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)});
- $('fileImport').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;const content=await f.text(),name=safeName(f.name.replace(/\.py$/i,''));const id='import'+Date.now();projects.push({id,name,filename:f.name,code:content});activeId=id;persist();renderProjects();e.target.value=''});
- document.querySelectorAll('[data-example]').forEach(b=>b.addEventListener('click',()=>{editor.value=examples[b.dataset.example];saveEditor();consoleBox.textContent='Exemplo carregado. Toque em Executar.\n';$('executionStatus').textContent='Código carregado'}));
- $('clearOutput').addEventListener('click',()=>{consoleBox.textContent='';$('executionStatus').textContent='Console limpo'});
- function requestInput(promptText){
-  $('inputPrompt').textContent=promptText||'Digite um valor:';
-  $('inputValue').value='';$('inputPanel').style.display='block';$('inputValue').focus();
-  return new Promise(resolve=>{inputResolve=resolve});
- }
- function submitInput(){if(!inputResolve)return;const value=$('inputValue').value,resolve=inputResolve;inputResolve=null;$('inputPanel').style.display='none';write(value+'\n');resolve(value)}
- $('sendInput').addEventListener('click',submitInput);
- $('inputValue').addEventListener('keydown',e=>{if(e.key==='Enter')submitInput()});
- async function init(){
-  try{
-   if(!window.loadPyodide)throw new Error('Não foi possível carregar o interpretador. Confira a internet e recarregue.');
-   py=await loadPyodide();
-   py.setStdout({batched:s=>write(s+'\n')});
-   py.setStderr({batched:s=>write(s+'\n')});
-   py.setStdin({stdin:()=>{
-    const promptText=py.globals.get('_pymobile_prompt')||'Digite um valor:';
-    py.globals.set('_pymobile_prompt','');
-    // Pyodide stdin callback is synchronous; use the browser prompt for input().
-    const value=window.prompt(String(promptText));
-    return (value===null?'':value)+'\n';
-   }});
-   await py.runPythonAsync(`
-import builtins
-if not hasattr(builtins, "_pymobile_original_input"):
-    builtins._pymobile_original_input = builtins.input
-def _pymobile_input(prompt=""):
-    global _pymobile_prompt
-    _pymobile_prompt = str(prompt)
-    return builtins._pymobile_original_input(prompt)
-builtins.input = _pymobile_input
-`);
-   $('pythonStatus').textContent='● Python pronto';$('runButton').disabled=false;
-  }catch(e){$('pythonStatus').textContent='Falha ao iniciar';write('\n'+e.message)}
- }
- $('runButton').addEventListener('click',async()=>{
-  if(!py||running)return;running=true;$('runButton').disabled=true;saveEditor();consoleBox.textContent='';$('executionStatus').textContent='Executando…';
-  try{if(!editor.value.trim()){write('Digite um código antes de executar.');return}await py.runPythonAsync(editor.value);if(!consoleBox.textContent.trim())write('Programa executado sem saída.');$('executionStatus').textContent='Execução concluída'}
-  catch(e){write('\n'+String(e));$('executionStatus').textContent='Erro na execução'}
-  finally{running=false;$('runButton').disabled=false}
- });
- if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
- init();
+(()=>{'use strict';const $=id=>document.getElementById(id);const PROJECT_KEY='pymobile_projects_v3',GAME_KEY='pymobile_academy_v1';
+const tracks=[{name:'Primeiros passos',color:'#20a879',items:['O que é Python?','Mostrando mensagens','Variáveis','Tipos de dados']},{name:'Lógica e decisões',color:'#3285e8',items:['Contas e operadores','if e else','Repetições','Listas']},{name:'Python intermediário',color:'#8b65dc',items:['Strings e métodos','Funções','Dicionários','Tratamento de erros']},{name:'Programação avançada',color:'#d58a35',items:['Módulos e bibliotecas','Arquivos','Orientação a objetos','Algoritmos']},{name:'Dados e inteligência artificial',color:'#df5c82',items:['NumPy e arrays','Análise de dados','Aprendizado de máquina','Redes neurais: conceitos']}];
+const lessons=[
+{title:'O que é Python?',desc:'Python é uma linguagem de programação. Usamos instruções para dizer ao computador o que fazer.',code:'# Python é uma linguagem de programação\nprint("Estou aprendendo!")',answer:['linguagem','linguagem de programação'],tip:'Python é uma linguagem de programação.'},
+{title:'Mostrando mensagens',desc:'A função print() mostra informações na saída do programa. Texto deve ficar entre aspas.',code:'print("Olá, mundo!")',answer:['print','print()'],tip:'Use print() para mostrar algo na tela.'},
+{title:'Variáveis',desc:'Uma variável guarda um valor para usarmos depois. O sinal = atribui um valor.',code:'nome = "Ana"\nidade = 15\nprint(nome)',answer:['nome = "ana"','nome="ana"','nome = \'ana\'','nome="ana"'],tip:'Crie uma variável com nome = "Ana".'},
+{title:'Tipos de dados',desc:'int representa inteiros, float números decimais, str textos e bool valores verdadeiro/falso.',code:'idade = 18  # int\naltura = 1.7 # float\nnome = "Bia" # str',answer:['str','texto','string'],tip:'O tipo usado para textos é str.'},
+{title:'Contas e operadores',desc:'Python faz operações matemáticas: + soma, - subtração, * multiplicação e / divisão.',code:'resultado = 8 + 4\nprint(resultado)',answer:['12','8+4','8 + 4'],tip:'8 + 4 resulta em 12.'},
+{title:'if e else',desc:'if executa um bloco quando uma condição é verdadeira. else trata o caso contrário.',code:'nota = 8\nif nota >= 7:\n    print("Passou")\nelse:\n    print("Estude mais")',answer:['if','if nota >= 7:','if nota >= 7'],tip:'A palavra-chave que inicia uma condição é if.'},
+{title:'Repetições',desc:'for percorre uma sequência. range(3) gera três valores: 0, 1 e 2.',code:'for n in range(3):\n    print(n)',answer:['for','for n in range(3):'],tip:'A palavra-chave usada nessa repetição é for.'},
+{title:'Listas',desc:'Listas guardam vários valores em uma sequência. Os índices começam em zero.',code:'frutas = ["maçã", "uva"]\nprint(frutas[0])',answer:['list','lista','[]'],tip:'Uma lista Python é escrita com colchetes [].'},
+{title:'Strings e métodos',desc:'Strings são textos. Métodos como upper() transformam letras em maiúsculas.',code:'cidade = "niteroi"\nprint(cidade.upper())',answer:['upper','upper()'],tip:'O método para transformar em maiúsculas é upper().'},
+{title:'Funções',desc:'def cria uma função. O código dentro dela só executa quando a função é chamada.',code:'def oi():\n    print("Oi!")\noi()',answer:['def','def oi():'],tip:'A palavra-chave que define uma função é def.'},
+{title:'Dicionários',desc:'Dicionários armazenam pares de chave e valor entre chaves.',code:'pessoa = {"nome": "Lia", "idade": 20}\nprint(pessoa["nome"])',answer:['dict','dicionário','dicionario'],tip:'A estrutura de pares chave-valor é dict.'},
+{title:'Tratamento de erros',desc:'try e except permitem tratar erros sem encerrar o programa inesperadamente.',code:'try:\n    numero = int("abc")\nexcept ValueError:\n    print("Valor inválido")',answer:['try','try:'],tip:'O bloco que tenta executar uma operação começa com try.'},
+{title:'Módulos e bibliotecas',desc:'Módulos adicionam ferramentas ao Python. import carrega um módulo.',code:'import math\nprint(math.sqrt(25))',answer:['import','import math'],tip:'Use import para carregar um módulo.'},
+{title:'Arquivos',desc:'open() abre arquivos. O modo "w" escreve e "r" lê.',code:'with open("anotacao.txt", "w") as arquivo:\n    arquivo.write("Olá")',answer:['open','open()'],tip:'A função usada para abrir arquivos é open().'},
+{title:'Orientação a objetos',desc:'Classes são modelos para criar objetos. class declara uma classe.',code:'class Pessoa:\n    pass',answer:['class','class pessoa:'],tip:'A palavra-chave para declarar uma classe é class.'},
+{title:'Algoritmos',desc:'Um algoritmo é uma sequência finita de passos para resolver um problema.',code:'# entrada -> processamento -> saída\nnumero = 5\nprint(numero * 2)',answer:['sequência','sequencia','passos','instruções','instrucoes'],tip:'Algoritmo é uma sequência de passos para resolver um problema.'},
+{title:'NumPy e arrays',desc:'NumPy é uma biblioteca muito usada para computação numérica e arrays.',code:'import numpy as np\n# Exemplo conceitual\nvalores = [1, 2, 3]',answer:['numpy','array','arrays'],tip:'A biblioteca popular para arrays numéricos é NumPy.'},
+{title:'Análise de dados',desc:'Análise de dados envolve organizar, explorar e interpretar dados para responder perguntas.',code:'# Exemplo de dados\nvendas = [10, 12, 8]\nmedia = sum(vendas) / len(vendas)',answer:['dados','análise de dados','analise de dados'],tip:'Essa área estuda e interpreta conjuntos de dados.'},
+{title:'Aprendizado de máquina',desc:'Machine learning permite que modelos encontrem padrões em dados e façam previsões.',code:'# Fluxo simplificado\n# dados -> treinamento -> modelo -> previsão',answer:['machine learning','aprendizado de máquina','aprendizado de maquina'],tip:'Machine learning é aprendizado de máquina.'},
+{title:'Redes neurais: conceitos',desc:'Redes neurais são modelos computacionais inspirados de forma simplificada em redes de neurônios. Elas aprendem ajustando parâmetros.',code:'# Ideia conceitual\n# entradas -> camadas -> saída',answer:['redes neurais','rede neural','neural'],tip:'O modelo formado por camadas de unidades conectadas é uma rede neural.'}
+];
+const colors=tracks.map(t=>t.color);let data={xp:0,coins:0,done:[],claimed:[],name:'Programador',skin:'🏽',face:'🧑',owned:['default'],equipped:'default',lastChest:'',theme:'dark'};try{data={...data,...JSON.parse(localStorage.getItem(GAME_KEY)||'{}')}}catch(e){};const items=[{id:'default',name:'Visual original',emoji:'👕',cost:0},{id:'cap',name:'Boné azul',emoji:'🧢',cost:35},{id:'glasses',name:'Óculos',emoji:'🤓',cost:45},{id:'crown',name:'Coroa',emoji:'👑',cost:90},{id:'hood',name:'Moletom',emoji:'🧥',cost:60},{id:'robot',name:'Mascote robô',emoji:'🤖',cost:120}];
+function saveData(){localStorage.setItem(GAME_KEY,JSON.stringify(data));renderStats()}function totalLessons(){return lessons.length}function unlocked(i){return i===0||data.done.includes(i-1)}function level(){return Math.min(20,1+Math.floor(data.xp/100))}function renderStats(){let lv=level(),need=data.xp%100;$('xpStat').textContent=data.xp;$('topXP').textContent=data.xp+' XP';$('coinStat').textContent=data.coins;$('doneStat').textContent=data.done.length;$('levelTag').textContent='Nível '+lv;$('nextLevelText').textContent=(100-need)+' XP para o próximo nível';$('xpBar').style.width=need+'%';$('trackList').innerHTML=tracks.map((t,i)=>{let start=tracks.slice(0,i).reduce((n,x)=>n+x.items.length,0),count=t.items.filter((_,j)=>data.done.includes(start+j)).length;return `<div class="level" style="--level:${t.color}"><div class="row between"><strong>${t.name}</strong><span class="tag">${count}/${t.items.length}</span></div><div class="progress"><i style="width:${count/t.items.length*100}%;background:${t.color}"></i></div></div>`}).join('');renderLessons();renderAvatar();}
+function renderLessons(){let idx=0;$('lessonList').innerHTML=tracks.map(t=>`<div class="level" style="--level:${t.color}"><strong>${t.name}</strong>${t.items.map(n=>{let i=idx++,done=data.done.includes(i),open=unlocked(i);return `<div class="lesson"><div class="num">${done?'✓':i+1}</div><div class="grow"><strong>${n}</strong><div class="tiny muted">${done?'Concluído':open?'Disponível':'Bloqueado'}</div></div><button ${open?'':'disabled'} data-lesson="${i}">${done?'Revisar':open?'Abrir':'🔒'}</button></div>`}).join('')}</div>`).join('');document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>openLesson(+b.dataset.lesson));}
+let activeLesson=0;function openLesson(i){activeLesson=i;let l=lessons[i];$('lessonTitle').textContent=(i+1)+'. '+l.title;$('lessonDesc').textContent=l.desc;$('lessonCode').textContent=l.code;$('lessonAnswer').value='';$('lessonFeedback').innerHTML='';document.querySelector('#lessonArea').scrollIntoView({behavior:'smooth',block:'start'})}
+function award(xp,coins,msg){data.xp+=xp;data.coins+=coins;saveData();$('mascotText').textContent=msg||`Mandou bem! +${xp} XP e +${coins} moedas. Bora para a próxima!`}
+function answerMatch(value,arr){let v=value.trim().toLowerCase().replace(/\s+/g,' ');return arr.some(a=>v===a.toLowerCase()||v.replace(/\s/g,'')===a.toLowerCase().replace(/\s/g,''))}
+$('checkLesson').onclick=()=>{let l=lessons[activeLesson],ok=answerMatch($('lessonAnswer').value,l.answer);if(ok){if(!data.done.includes(activeLesson)){data.done.push(activeLesson);award(25,10,'Isso aí! Você acertou! +25 XP e +10 moedas. Vamos evoluir!')}else $('mascotText').textContent='Resposta certa! Você já tinha concluído essa etapa. Boa revisão!';$('lessonFeedback').innerHTML='<div class="feedback ok">✓ Acertou! '+l.tip+'</div>';renderStats()}else $('lessonFeedback').innerHTML='<div class="feedback err">✕ Ainda não. Dica: '+l.tip+' Tente novamente!</div>'};
+const quick=[{q:'Qual comando mostra uma mensagem na tela?',o:['print()','input()','range()'],a:0},{q:'Qual tipo representa texto?',o:['int','str','float'],a:1},{q:'Qual palavra cria uma função?',o:['for','if','def'],a:2}];let qi=0;function showQuick(){let q=quick[qi%quick.length];$('quickQuestion').textContent=q.q;$('quickOptions').innerHTML=q.o.map((o,i)=>`<button data-q="${i}">${o}</button>`).join('');document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{let ok=+b.dataset.q===q.a;if(ok){if(!data.claimed.includes('q'+(qi%quick.length))){data.claimed.push('q'+(qi%quick.length));award(15,5,'Isso aí, acertou! +15 XP. Continue assim!')}else $('mascotText').textContent='Resposta certa! Esse desafio já rendeu XP. Continue praticando!';$('quickFeedback').innerHTML='<div class="feedback ok">✓ Resposta correta! '+q.o[q.a]+' é a opção certa.</div>'}else $('quickFeedback').innerHTML='<div class="feedback err">✕ Não foi dessa vez. Tente outra opção!</div>';qi++;setTimeout(showQuick,1400)})}showQuick();
+const gameQ=[{q:'Qual função recebe um valor digitado pela pessoa?',o:['print()','input()','type()'],a:1},{q:'Qual operador compara igualdade?',o:['=','==','!='],a:1},{q:'Qual estrutura repete um bloco para cada item?',o:['for','def','return'],a:0}];let gi=0;function showGame(){let q=gameQ[gi%gameQ.length];$('gameQuestion').textContent=q.q;$('gameOptions').innerHTML=q.o.map((o,i)=>`<button data-g="${i}">${o}</button>`).join('');document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{let ok=+b.dataset.g===q.a;if(ok){if(!data.claimed.includes('g'+(gi%gameQ.length))){data.claimed.push('g'+(gi%gameQ.length));award(20,8,'Boa! Você dominou mais um comando. +20 XP!')}else $('mascotText').textContent='Acertou! Você já recebeu XP por esse desafio. Continue treinando!';$('gameFeedback').innerHTML='<div class="feedback ok">✓ Acertou!</div>'}else $('gameFeedback').innerHTML='<div class="feedback err">✕ Quase! Leia a pergunta e tente novamente.</div>';gi++;setTimeout(showGame,1300)})}showGame();$('checkFill').onclick=()=>{let ok=$('fillAnswer').value.trim().toLowerCase()==='for';if(ok){if(!data.claimed.includes('fill')){data.claimed.push('fill');award(20,8,'Código completado! Você está ficando craque!')}$('fillFeedback').innerHTML='<div class="feedback ok">✓ Correto! for percorre os itens.</div>'}else $('fillFeedback').innerHTML='<div class="feedback err">✕ A palavra correta é for. Tente novamente.</div>'};
+function renderAvatar(){let hat=items.find(x=>x.id===data.equipped)?.emoji||'';$('avatarPreview').textContent=data.face+data.skin+' '+hat;$('playerName').value=data.name;$('skinSelect').value=data.skin;$('faceSelect').value=data.face}
+$('saveProfile').onclick=()=>{data.name=$('playerName').value.trim()||'Programador';data.skin=$('skinSelect').value;data.face=$('faceSelect').value;saveData();renderAvatar();$('mascotText').textContent='Perfil atualizado, '+data.name+'! Curti seu estilo.'};function renderShop(){$('shopList').innerHTML=items.map(x=>{let own=data.owned.includes(x.id);return `<div class="shopitem"><span style="font-size:25px">${x.emoji}</span><div class="grow"><strong>${x.name}</strong><div class="tiny muted">${own?'Desbloqueado':x.cost+' moedas'}</div></div><button data-buy="${x.id}" ${own?'disabled':''}>${own?'Adquirido':'Comprar'}</button></div>`}).join('');document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{let it=items.find(x=>x.id===b.dataset.buy);if(data.coins<it.cost){$('chestResult').innerHTML='<div class="feedback err">Moedas insuficientes. Complete desafios para ganhar mais.</div>';return}data.coins-=it.cost;data.owned.push(it.id);data.equipped=it.id;saveData();renderShop();renderAvatar();$('chestResult').innerHTML='<div class="feedback ok">Item desbloqueado e equipado: '+it.name+'!</div>'})}renderShop();
+$('openChest').onclick=()=>{let today=new Date().toISOString().slice(0,10);if(data.lastChest===today){$('chestResult').innerHTML='<div class="feedback err">Você já abriu o baú de hoje. Volte amanhã!</div>';return}data.lastChest=today;let reward=15+Math.floor(Math.random()*26);data.coins+=reward;saveData();$('chestResult').innerHTML='<div class="feedback ok">🎉 Você ganhou '+reward+' moedas! Use na loja para personalizar seu avatar.</div>';};
+$('themeToggle').onclick=()=>{data.theme=data.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=data.theme;saveData()};$('resetProgress').onclick=()=>{if(confirm('Reiniciar XP, moedas e etapas concluídas? Seus projetos Python não serão apagados.')){data.xp=0;data.coins=0;data.done=[];data.claimed=[];saveData();renderStats();$('mascotText').textContent='Progresso reiniciado. Você pode começar de novo!'}};
+const STORE='pymobile_projects_v3';let projects=[],activeId='',py=null,running=false;const starter={id:'p1',name:'Meu primeiro projeto',filename:'main.py',code:'print("Olá, PyMobile!")'};try{projects=JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){}if(!Array.isArray(projects)||!projects.length)projects=[starter];activeId=projects[0].id;const editor=$('editor'),out=$('console');function current(){return projects.find(p=>p.id===activeId)||projects[0]}function persist(){try{localStorage.setItem(STORE,JSON.stringify(projects));$('saveState').textContent='✓ Salvo neste aparelho'}catch(e){$('saveState').textContent='Falha ao salvar'}}function gutter(){ $('gutter').textContent=editor.value.split('\n').map((_,i)=>i+1).join('\n')}function saveEditor(){let p=current();if(p){p.code=editor.value;persist();gutter()}}function renderProjects(){let s=$('projectSelect');s.innerHTML='';projects.forEach(p=>{let o=document.createElement('option');o.value=p.id;o.textContent=p.name;s.appendChild(o)});s.value=activeId;let p=current();if(p){editor.value=p.code;$('fileTitle').textContent=p.filename}gutter()}function safeName(s){return String(s||'Projeto').trim().replace(/[\\/:*?"<>|]/g,'-').slice(0,48)||'Projeto'}let savedStart=0,savedEnd=0;editor.addEventListener('selectionchange',()=>{});editor.addEventListener('keyup',()=>{savedStart=editor.selectionStart;savedEnd=editor.selectionEnd});editor.addEventListener('click',()=>{savedStart=editor.selectionStart;savedEnd=editor.selectionEnd});editor.addEventListener('select',()=>{savedStart=editor.selectionStart;savedEnd=editor.selectionEnd});function insert(t,caretOffset=null){const a=Number.isInteger(editor.selectionStart)?editor.selectionStart:savedStart,b=Number.isInteger(editor.selectionEnd)?editor.selectionEnd:savedEnd;editor.focus();editor.setSelectionRange(a,b);editor.setRangeText(t,a,b,'end');if(caretOffset!==null){let pos=a+caretOffset;editor.setSelectionRange(pos,pos)}savedStart=editor.selectionStart;savedEnd=editor.selectionEnd;saveEditor()}function insertPair(template){let mark=template.indexOf('¦'),text=template.replace('¦','');insert(text,mark)}renderProjects();persist();editor.addEventListener('input',saveEditor);editor.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();insert('    ')}else if(e.key==='Enter'){let line=editor.value.slice(0,editor.selectionStart).split('\n').pop(),ind=(line.match(/^\s*/)||[''])[0]+(/:\s*$/.test(line)?'    ':'');if(ind){e.preventDefault();insert('\n'+ind)}}});document.querySelectorAll('[data-insert]').forEach(b=>b.onclick=()=>insert(b.dataset.insert));document.querySelectorAll('[data-pair]').forEach(b=>b.onclick=()=>insertPair(b.dataset.pair));$('projectSelect').onchange=()=>{saveEditor();activeId=$('projectSelect').value;renderProjects()};$('newProject').onclick=()=>{let n=prompt('Nome do projeto:','Novo projeto');if(!n)return;let id='p'+Date.now();projects.push({id,name:safeName(n),filename:'main.py',code:'# '+safeName(n)+'\nprint("Olá, Python!")'});activeId=id;persist();renderProjects()};$('renameProject').onclick=()=>{let p=current(),n=prompt('Novo nome:',p.name);if(n){p.name=safeName(n);persist();renderProjects()}};$('deleteProject').onclick=()=>{if(projects.length<2)return alert('Mantenha pelo menos um projeto.');if(confirm('Excluir este projeto?')){projects=projects.filter(p=>p.id!==activeId);activeId=projects[0].id;persist();renderProjects()}};$('downloadFile').onclick=()=>{saveEditor();let p=current(),u=URL.createObjectURL(new Blob([editor.value],{type:'text/x-python'})),a=document.createElement('a');a.href=u;a.download=p.filename||'main.py';a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)};$('importButton').onclick=()=>$('fileImport').click();$('fileImport').onchange=async e=>{let f=e.target.files?.[0];if(!f)return;let id='i'+Date.now();projects.push({id,name:safeName(f.name.replace(/\.py$/i,'')),filename:f.name,code:await f.text()});activeId=id;persist();renderProjects();e.target.value=''};$('clearOutput').onclick=()=>{out.textContent='';$('executionStatus').textContent='Console limpo'};
+function friendlyPythonError(error){const raw=String(error||'').replace(/^PythonError:\s*/,'');const lines=raw.split('\n').filter(Boolean);const last=lines[lines.length-1]||raw;let message='';if(/SyntaxError:.*invalid syntax/i.test(last))message='Erro de sintaxe: confira parênteses, aspas, dois-pontos e a escrita do comando.';else if(/unterminated string/i.test(last))message='Texto sem fechar: confira se abriu e fechou as aspas.';else if(/IndentationError/i.test(last))message='Erro de indentação: confira os espaços no começo da linha. Use 4 espaços dentro de if, for, while e def.';else if(/NameError/i.test(last))message='Nome não encontrado: confira se a variável foi criada e se escreveu o nome exatamente igual (Python diferencia maiúsculas e minúsculas).';else if(/TypeError/i.test(last))message='Tipo de dado incompatível: confira se está misturando texto e números. Use int() ou str() quando necessário.';else if(/ZeroDivisionError/i.test(last))message='Não é possível dividir por zero.';else if(/ValueError/i.test(last))message='Valor inválido: confira o conteúdo que está sendo convertido ou informado.';else if(/IndexError/i.test(last))message='Posição inexistente: confira os índices da lista. Em Python, a contagem começa em zero.';else if(/ModuleNotFoundError|ImportError/i.test(last))message='Biblioteca indisponível neste ambiente. Nem todos os pacotes Python funcionam no navegador.';else message=last;const match=raw.match(/line (\d+)/);return (match?'Linha '+match[1]+': ':'')+message+'\n\nDetalhe técnico: '+last;}async function initPython(){try{if(!window.loadPyodide)throw Error('Não foi possível carregar Python. Verifique a internet e recarregue a página.');py=await loadPyodide();py.setStdout({batched:s=>{out.textContent+=s;out.scrollTop=out.scrollHeight}});py.setStderr({batched:s=>{out.textContent+=s;out.scrollTop=out.scrollHeight}});py.setStdin({stdin:()=>{const v=window.prompt('Python pediu uma entrada:');return (v===null?'':v)+'\n'}});$('pythonStatus').textContent='Python pronto';$('runButton').disabled=false}catch(e){$('pythonStatus').textContent='Python indisponível';out.textContent='Não foi possível iniciar o Python. Confira sua conexão e recarregue o PyMobile.\nDetalhe: '+(e?.message||e)}}$('runButton').onclick=async()=>{if(!py||running)return;running=true;$('runButton').disabled=true;saveEditor();out.textContent='';$('executionStatus').textContent='Executando…';$('executionStatus').style.color='';try{if(!editor.value.trim())throw Error('Digite um código antes de executar.');await py.runPythonAsync(editor.value);if(!out.textContent.trim())out.textContent='Programa executado sem saída.';$('executionStatus').textContent='Concluído';$('executionStatus').style.color='var(--good)';$('mascotText').textContent='Mandou bem! Seu código executou. Bora para o próximo desafio!'}catch(e){out.textContent='❌ '+friendlyPythonError(e);$('executionStatus').textContent='Erro no código';$('executionStatus').style.color='var(--bad)';$('mascotText').textContent='Opa, encontramos um erro. Leia a dica no console e tente corrigir. Você consegue!'}finally{running=false;$('runButton').disabled=!py}};$('clearOutput').onclick=()=>{out.textContent='';$('executionStatus').textContent='Console limpo';$('executionStatus').style.color=''};initPython();
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.querySelectorAll('.nav button').forEach(n=>n.classList.remove('active'));$(b.dataset.view).classList.add('active');b.classList.add('active');window.scrollTo(0,0)});document.documentElement.dataset.theme=data.theme||'dark';renderStats();renderAvatar();renderShop();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
-</script>
-</body></html>
+</script></body></html>
