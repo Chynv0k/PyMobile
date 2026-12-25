@@ -1,3 +1,4 @@
 body[data-kb] :is(header,#tabs,#status,#con:not(:has(input))),body[data-kb] .row:has(#run) button:not(#run){display:none}
 body[data-kb] #con:has(input){flex:6}
 body[data-kb]:has(#con input) :is(#sug,#keys){display:none}
+body[data-kb] :is(#nav,#conhead){display:none}

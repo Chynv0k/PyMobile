@@ -1,0 +1,4 @@
+#run::before{content:"";display:inline-block;width:12px;height:14px;margin-right:9px;vertical-align:-1px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+#run.stop::before{height:12px;clip-path:none}
+.row #run{box-shadow:0 4px 14px #0004}
+.row #run.stop{background:#c75450}

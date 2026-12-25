@@ -1,0 +1,4 @@
+#nav{order:2;display:flex;flex:none;padding:6px 8px 4px;background:var(--gut);border-top:1px solid #8884}
+#nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;font-size:11px;padding:4px}
+#nav button:active{color:#ffc66d;background:#8882}
+#nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
