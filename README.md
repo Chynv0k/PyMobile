@@ -9,5 +9,8 @@ Cada arquivo faz uma coisa: `.css` cuida de uma parte do visual, `.js` de uma fu
 - Segure a aba de um arquivo para renomear ou excluir.
 - Guia, exemplos e arquivos no próprio app.
 
+- Três temas: PyCharm (principal), Escuro e Claro, no botão do perfil.
+- Limpar comando apaga o código todo, com opção de desfazer.
+
 ## Publicar no GitHub Pages
 Envie os arquivos para um repositório, abra Settings → Pages, escolha a branch `main` e salve. Depois abra o link no celular e use “Adicionar à tela inicial”.

@@ -11,3 +11,9 @@ const GUIA=[
 ['Listas','Guardam vários valores. A primeira posição é 0.','frutas = ["uva", "maçã"]\nfrutas.append("kiwi")\nprint(frutas[0], len(frutas))'],
 ['Funções','def cria um comando seu, para reusar.','def dobro(x):\n    return x * 2\n\nprint(dobro(5))'],
 ['Espaços importam','O que fica dentro de if, for, while e def começa com 4 espaços.','if True:\n    print("dentro")\nprint("fora")']];
+GUIA.push(
+['Comentários','Tudo depois de # é anotação sua: o Python ignora.','# isto é um comentário\nprint("Oi")'],
+['Converter tipos','str(), int() e float() mudam o tipo de um valor.','idade = 16\nprint("Tenho " + str(idade) + " anos")'],
+['Dicionários','Guardam pares de chave e valor.','aluno = {"nome": "Ana", "nota": 9}\nprint(aluno["nome"], aluno["nota"])'],
+['Tratar erros','try tenta executar; except cuida do erro sem travar o programa.','try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print("Não dá para dividir por zero")'],
+['Sortear','O módulo random sorteia números e itens.','from random import randint, choice\nprint(randint(1, 10))\nprint(choice(["sim", "não"]))']);

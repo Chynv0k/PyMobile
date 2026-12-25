@@ -18,3 +18,13 @@ header.row #av{margin-left:auto;width:32px;height:32px;min-width:0;padding:0;fon
 #nav{box-shadow:0 -4px 12px #0005}
 .light :is(header.row,#nav,#clear,#run),.light :is(#keys,#sug,#tabs) button{box-shadow:0 2px 6px #0002}
 body[data-kb] #conhead{border-radius:12px;border-bottom:1px solid #8884;margin-bottom:6px}
+/* tema PyCharm (principal) */
+.pc{--bg:#151823;--ed:#151823;--gut:#1f2333;--con:#1f2333;--bar:#2e344a;--tx:#c3c8d8;--mu:#7d849b}
+.pc .ln.cur{background:#1f2436;box-shadow:-34px 0 #1f2436}
+header.row img{height:34px;width:34px;border-radius:9px;box-shadow:0 3px 10px #0007}
+.marca{font-size:17px;white-space:nowrap}header.row #who{flex:1;color:var(--mu);font-size:13px;text-align:right;overflow:hidden;text-overflow:ellipsis}
+header.row #av{width:42px;height:42px;display:grid;place-items:center;border:2px solid #3574f0;background-size:cover;background-position:center}
+#av svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#aviso{position:fixed;z-index:30;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 16px;border-radius:12px;background:#2e344a;color:#fff;box-shadow:0 10px 30px #0009}
+#aviso button{background:#3574f0;color:#fff}
+.pc header.row{background:#1f2333}.pc #app,.pc #tabs{background:#151823}
