@@ -1,3 +1,2 @@
 header img{width:56px;height:46px;border-radius:0;box-shadow:none;object-fit:contain}
 #av{border:3px solid #ffc66d}
-#code::after{content:"";position:absolute;right:16px;bottom:16px;width:60px;height:60px;background:url(logo-mark.svg) center/contain no-repeat;filter:grayscale(1) brightness(.7);opacity:.18;pointer-events:none}

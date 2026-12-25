@@ -3,6 +3,8 @@ const nb=(t,fn,id)=>{const b=btn(t,fn,bar);b.id=id;b.onpointerdown=b.onmousedown
 nb('Limpar comando',()=>{const v=ed.value,p=ed.selectionStart,a=v.slice(0,p).lastIndexOf('\n')+1;let z=v.indexOf('\n',p);if(z<0)z=v.length;if(z>a){ed.focus();ed.setSelectionRange(a,z);document.execCommand('delete')}},'limpar');
 const seta=nb('',()=>{S.dicas=S.dicas===false;save();ghost()},'seta');
 const MOD=['print("Hello, World!")','name = input("Digite seu nome: ")','nome = input("Digite seu nome: ")','n1 = int(input("Digite um número: "))','n2 = int(input("Digite outro número: "))','num = int(input("Digite um número: "))','idade = int(input("Digite sua idade: "))','input("Digite algo: ")','int(input("Digite um número: "))','float(input("Digite um valor: "))','if idade >= 18:','elif idade >= 12:','else:','for i in range(1, 11):','while True:','def saudacao(nome):','return ','import random','lista = [1, 2, 3]','break','continue'];
+seta.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg>';
+for(const b of[$('#run'),$('#clear')])b.onpointerdown=b.onmousedown=e=>e.preventDefault();
 let sug=null;
 function calc(){const v=ed.value,p=ed.selectionStart;if(p!==ed.selectionEnd)return;
 const a=v.slice(0,p).lastIndexOf('\n')+1,linha=v.slice(a,p),resto=v.slice(p).split('\n')[0];
@@ -17,7 +19,7 @@ const w=txt.match(/[A-Za-z_]\w*$/)?.[0];if(!w||(txt.match(/["']/g)||[]).length%2
 const c=[...vars,'print()','input()','int()','float()','str()','len()','range()','True','False','None'].find(c=>c.startsWith(w)&&c!==w&&c!==w+'()');
 if(c)return{de:p-w.length,ate:p,novo:c,ver:c.slice(w.length)}}
 function ghost(){document.querySelectorAll('.gh,.tabk').forEach(e=>e.remove());document.querySelectorAll('.ln[style]').forEach(e=>e.removeAttribute('style'));
-const on=S.dicas!==false;seta.textContent=on?'▸':'◂';seta.ariaLabel=on?'Fechar sugestões':'Abrir sugestões';
+const on=S.dicas!==false;seta.classList.toggle('off',!on);const li=ed.value.slice(0,ed.selectionStart).split('\n').length-1;[...$('#hl').children].forEach((l,i)=>l.classList.toggle('cur',i===li));seta.ariaLabel=on?'Fechar sugestões':'Abrir sugestões';
 sug=on&&document.activeElement===ed?calc():null;if(!sug||!sug.ver)return;
 const b=ed.value.slice(0,ed.selectionStart).split('\n'),ln=$('#hl').children[b.length-1];let col=b.pop().length,n;
 const w=document.createTreeWalker(ln,4);while((n=w.nextNode())&&col>n.length)col-=n.length;if(!n)return;

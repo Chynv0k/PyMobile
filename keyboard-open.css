@@ -1,4 +1,4 @@
 #app{position:fixed;left:0;right:0;top:var(--top,0)}
-body[data-kb] :is(#status,#nav,#conhead,#con:not(:has(input))){display:none}
+body[data-kb] :is(#status,#nav,#con:not(:has(input))){display:none}
 body[data-kb] #con:has(input){flex:6}
 body[data-kb]:has(#con input) :is(#sug,#keys){display:none}
