@@ -1,0 +1,1 @@
+async function share(){const f=new File([ed.value],S.cur,{type:'text/plain'});if(navigator.canShare?.({files:[f]}))return navigator.share({files:[f]}).catch(()=>{});const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=S.cur;a.click()}

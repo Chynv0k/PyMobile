@@ -1,0 +1,5 @@
+#code{position:relative;flex:3;min-height:90px;background:var(--ed)}
+#code>*{position:absolute;top:0;bottom:0;margin:0;font:var(--f)/1.5 ui-monospace,Menlo,monospace;padding:8px;white-space:pre;tab-size:4;letter-spacing:0}
+#num{left:0;width:40px;text-align:right;color:var(--mu);overflow:hidden}
+#hl,#ed{left:40px;width:calc(100% - 40px);overflow:auto}
+#ed{font-size:var(--f);background:transparent;color:transparent;caret-color:var(--y);border:0;outline:0;resize:none;border-radius:0}

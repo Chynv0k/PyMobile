@@ -1,0 +1,8 @@
+dialog{width:92%;max-width:420px;max-height:80%;background:var(--bg);color:var(--tx);border:1px solid var(--bar);border-radius:14px}
+dialog button{margin:3px 0}
+dialog .l{display:flex;gap:6px}
+.l button:first-child{flex:1;text-align:left}
+dialog input{font:16px system-ui;width:100%;padding:9px;margin:6px 0}
+dialog{border-radius:22px;padding:18px;box-shadow:0 20px 60px #000a}
+dialog::backdrop{background:#030814b3;backdrop-filter:blur(6px)}
+dialog pre{background:var(--ed);padding:10px;border-radius:10px;overflow:auto}

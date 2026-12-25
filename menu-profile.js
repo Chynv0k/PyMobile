@@ -1,0 +1,2 @@
+MENUS.me=()=>{const i=document.createElement('input');i.placeholder='Seu nome';i.value=S.name;i.oninput=()=>{S.name=i.value;save();tabs()};const p=document.createElement('p');p.textContent=`${S.runs} execuções, ${Object.keys(S.files).length} arquivos`;dlg.append(i,p);
+add('Escolher foto da galeria',()=>$('#pic').click());add('Tema claro/escuro',()=>{S.light=!S.light;save();tabs()});add('A−',()=>{S.f=Math.max(12,S.f-1);save();tabs()});add('A+',()=>{S.f=Math.min(24,S.f+1);save();tabs()})};

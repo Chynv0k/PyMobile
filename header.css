@@ -1,0 +1,5 @@
+header img{width:36px;height:36px;border-radius:9px}
+header b{flex:1;font-size:20px}
+#av{width:40px;height:40px;padding:0;border-radius:50%;border:2px solid var(--y);background:var(--bar) center/cover;flex:none}
+header{background:linear-gradient(120deg,#132c66,#2563eb);color:#fff;padding-block:10px!important}
+header img{box-shadow:0 3px 10px #0006}

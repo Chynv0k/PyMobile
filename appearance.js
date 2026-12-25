@@ -1,0 +1,1 @@
+function look(){$('#av').style.backgroundImage=S.photo?`url(${S.photo})`:'';$('#av').textContent=S.photo?'':(S.name[0]||'👤');document.body.className=S.light?'light':'';document.body.style.setProperty('--f',S.f+'px')}

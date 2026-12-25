@@ -1,0 +1,4 @@
+#con{flex:2;min-height:100px;overflow:auto;padding:4px 12px;font:14px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+#con input{font:16px ui-monospace,Menlo,monospace;background:var(--bar);color:var(--tx);border:1px solid var(--y);border-radius:6px;padding:6px;width:100%}
+.err{color:#ff7b7b}
+#con{margin:0 8px;border:1px solid var(--bar);border-radius:14px;background:var(--ed);padding:10px 12px}

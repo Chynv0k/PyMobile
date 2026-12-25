@@ -1,0 +1,4 @@
+#run{flex:1;background:var(--y);color:#10203f;font-weight:700}
+.row:has(#run){flex-wrap:wrap}
+.row:has(#run) button{flex:1}
+.row #run{flex:1 0 100%;padding:13px;font-size:17px;background:linear-gradient(90deg,#ffd43b,#ffb703)}
