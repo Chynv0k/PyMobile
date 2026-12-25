@@ -1,14 +1,22 @@
+dialog{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
 dialog svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
-.tit{margin:2px 0 12px;font-size:22px;text-align:center}
-dialog .card{align-items:center;background:var(--ed);border:1px solid #8884;border-radius:16px;padding:4px 6px;margin:8px 0}
+.tit{margin:2px 0 14px;font-family:'Plus Jakarta Sans',-apple-system,system-ui,sans-serif;font-size:21px;font-weight:700;letter-spacing:-0.02em;text-align:center;color:var(--tx)}
+.tit-sub{margin:-8px 0 14px;text-align:center;font-size:12.5px;color:var(--mu);font-weight:500}
+dialog .card{align-items:center;background:var(--ed);border:1px solid #8883;border-radius:16px;padding:6px 8px;margin:8px 0;transition:border-color .15s,background .15s}
+dialog .card:active{background:#8881}
 dialog .card.on{border-color:#4a88c7;box-shadow:inset 4px 0 #4a88c7}
 .card button{background:transparent;min-width:42px}
-dialog .card button:first-child{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis}
+dialog .card button:first-child{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;font-family:'Plus Jakarta Sans',-apple-system,system-ui,sans-serif;font-size:14.5px;font-weight:600;line-height:1.35;padding:8px 10px}
+dialog .card button:first-child small{font-family:'Plus Jakarta Sans',-apple-system,system-ui,sans-serif;font-weight:400;margin-top:2px;line-height:1.3}
 small{display:block;color:var(--mu);font-size:12px}
 .card .red{color:#ff6b68}
 dialog .acoes{margin-top:14px}
-dialog .acoes button:is(button,:first-child){flex:1;display:flex;gap:6px;justify-content:center;align-items:center;padding:12px 6px}
-dialog .acoes .ok,details .ok{background:#499c54;color:#fff}
-dialog .acoes .danger{background:#c75450;color:#fff}
-details{background:var(--ed);border:1px solid #8884;border-radius:14px;padding:12px;margin:8px 0}
-summary{font-weight:700}details button{width:100%}
+dialog .acoes button:is(button,:first-child){flex:1;display:flex;gap:6px;justify-content:center;align-items:center;padding:12px 6px;font-weight:600}
+dialog .acoes .ok,details .ok{background:#499c54;color:#fff;border-radius:12px;font-weight:600}
+dialog .acoes .danger{background:#c75450;color:#fff;border-radius:12px;font-weight:600}
+details{background:var(--ed);border:1px solid #8883;border-radius:15px;padding:13px 14px;margin:9px 0}
+summary{font-family:'Plus Jakarta Sans',-apple-system,system-ui,sans-serif;font-size:14.5px;font-weight:700;letter-spacing:-0.01em;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{margin:8px 0 10px;font-size:13.5px;line-height:1.5;color:var(--tx);opacity:.9}
+details pre{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.5;background:var(--bg);border:1px solid #8882;border-radius:10px;padding:10px 12px;margin:0 0 10px;overflow-x:auto}
+details button{width:100%;margin-top:2px}

@@ -1,7 +1,8 @@
 :root{--gut:#313335}.light{--gut:#e9ebef}
-#code{background:linear-gradient(90deg,var(--gut) 40px,var(--ed) 40px)}
-#code>#hl,#code>#ed{left:0;width:100%;padding:8px 8px 48px 48px;white-space:break-spaces;word-break:break-all;overflow-x:hidden;scrollbar-width:none}
-#code>#hl{overflow:hidden;background:transparent;counter-reset:l}
-.ln{position:relative;counter-increment:l;min-height:1.5em}
+#code{background:linear-gradient(90deg,var(--gut) 40px,var(--ed) 40px);overflow:hidden}
+#code>#hl,#code>#ed{left:0;width:100%;padding:8px 44px 48px 48px;white-space:pre;word-break:normal;overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#code>#hl::-webkit-scrollbar,#code>#ed::-webkit-scrollbar{display:none}
+#code>#hl{overflow:hidden;background:transparent;counter-reset:l;pointer-events:none}
+.ln{position:relative;counter-increment:l;min-height:1.5em;white-space:pre}
 .ln::before{content:counter(l);position:absolute;right:100%;margin-right:14px;color:#777}
 .b{color:#ff79c6}.q{color:#e8bf6a}.light .b{color:#c2187a}.light .q{color:#8a5a00}
