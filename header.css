@@ -1,5 +1,6 @@
-header img{width:36px;height:36px;border-radius:9px}
+header img{width:44px;height:44px;border-radius:9px}
 header b{flex:1;font-size:20px}
-#av{width:40px;height:40px;padding:0;border-radius:50%;border:2px solid var(--y);background:var(--bar) center/cover;flex:none}
-header{background:linear-gradient(120deg,#132c66,#2563eb);color:#fff;padding-block:10px!important}
+#av{width:58px;height:58px;font-size:24px;padding:0;border-radius:50%;border:2px solid var(--y);background:var(--bar) center/cover;flex:none}
+header{background:#3c3f41;color:#fff;padding-block:10px!important}
 header img{box-shadow:0 3px 10px #0006}
+#who{flex:1;text-align:right;font-size:20px;font-weight:700;color:#fff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}

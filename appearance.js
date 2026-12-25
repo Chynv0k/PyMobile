@@ -1,1 +1,1 @@
-function look(){$('#av').style.backgroundImage=S.photo?`url(${S.photo})`:'';$('#av').textContent=S.photo?'':(S.name[0]||'👤');document.body.className=S.light?'light':'';document.body.style.setProperty('--f',S.f+'px')}
+function look(){const a=$('#av');a.style.backgroundImage=S.photo?`url(${S.photo})`:'';a.textContent=S.photo?'':(S.name[0]||'👤');$('#who').textContent=S.name}

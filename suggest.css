@@ -1,0 +1,4 @@
+#sug{background:#313335;min-height:52px}
+#sug button{flex:none;font:15px ui-monospace,monospace;padding:9px 13px}
+#sug .fix{background:#4a88c7;color:#fff;font-weight:700}
+#sug .tip{border:1px solid #4a88c7;color:#ffc66d}

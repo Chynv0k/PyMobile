@@ -1,1 +1,1 @@
-const fit=()=>{document.body.style.setProperty('--h',visualViewport.height+'px');scrollTo(0,0)};visualViewport.onresize=fit;fit();
+const fit=()=>{document.body.style.setProperty('--h',visualViewport.height+'px');document.body.toggleAttribute('data-kb',matchMedia('(pointer:coarse)').matches&&visualViewport.height<screen.height*.7);scrollTo(0,0)};visualViewport.onresize=fit;fit();

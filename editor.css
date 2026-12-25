@@ -3,3 +3,4 @@
 #num{left:0;width:40px;text-align:right;color:var(--mu);overflow:hidden}
 #hl,#ed{left:40px;width:calc(100% - 40px);overflow:auto}
 #ed{font-size:var(--f);background:transparent;color:transparent;caret-color:var(--y);border:0;outline:0;resize:none;border-radius:0}
+#num{background:#313335}

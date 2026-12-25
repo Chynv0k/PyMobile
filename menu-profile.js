@@ -1,2 +1,7 @@
-MENUS.me=()=>{const i=document.createElement('input');i.placeholder='Seu nome';i.value=S.name;i.oninput=()=>{S.name=i.value;save();tabs()};const p=document.createElement('p');p.textContent=`${S.runs} execuções, ${Object.keys(S.files).length} arquivos`;dlg.append(i,p);
-add('Escolher foto da galeria',()=>$('#pic').click());add('Tema claro/escuro',()=>{S.light=!S.light;save();tabs()});add('A−',()=>{S.f=Math.max(12,S.f-1);save();tabs()});add('A+',()=>{S.f=Math.min(24,S.f+1);save();tabs()})};
+MENUS.me=()=>{
+const f=document.createElement('div'),n=document.createElement('h2'),i=document.createElement('input'),p=document.createElement('p');
+f.id='foto';f.tabIndex=0;if(S.photo)f.style.backgroundImage=`url(${S.photo})`;else f.textContent='👤';f.onclick=()=>$('#pic').click();
+n.textContent=S.name||'Seu nome';i.placeholder='Escreva seu nome';i.value=S.name;
+i.oninput=()=>{S.name=i.value;n.textContent=S.name||'Seu nome';save();look()};
+p.textContent=`${S.runs} execuções, ${Object.keys(S.files).length} arquivos`;
+dlg.append(f,n,i,p);add('Escolher foto da galeria',()=>$('#pic').click())};

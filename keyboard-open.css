@@ -1,0 +1,1 @@
+body[data-kb] :is(header,#tabs,#status,#con:not(:has(input))),body[data-kb] .row:has(#run) button:not(#run){display:none}
