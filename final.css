@@ -1,0 +1,7 @@
+/* versão final: logo, nome e foto */
+@font-face{font-family:Poppins;src:url(poppins-bold.ttf) format("truetype");font-weight:700;font-display:swap}
+header.row img{width:58px;height:58px;margin:-6px 0 -6px -6px;border-radius:0;box-shadow:none}
+header.row #who{font:700 21px/1.4 Poppins,system-ui,sans-serif;color:#fff;text-shadow:0 3px 8px #000b;margin-right:4px}
+header.row #av{width:52px;height:52px;border:0;border-radius:13px;box-shadow:0 4px 14px #000c,0 0 6px #0008}
+#foto{border:0;border-radius:30px;box-shadow:0 12px 32px #000b,0 0 12px #0007}
+dialog h2{font-family:Poppins,system-ui,sans-serif}

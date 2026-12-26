@@ -5,5 +5,5 @@ if(S.photo)f.style.backgroundImage=`url(${S.photo})`;else f.textContent=(S.name[
 const upd=()=>n.textContent=S.name||'Seu nome';upd();
 i.oninput=()=>{S.name=i.value;upd();save();look()};
 dlg.append(f,n,el('p',{textContent:'Toque na foto para trocar'}),i,t);
-for(const [txt,v] of [['PyCharm','pycharm'],['Escuro','dark'],['Claro','light']]){const b=add(txt,()=>{S.theme=v;S.light=v==='light';save();look();show('me')},t);if(tema()===v)b.className='on'}
+for(const [txt,v] of [['Darcula','pycharm'],['Escuro','dark'],['Claro','light']]){const b=add(txt,()=>{S.theme=v;S.light=v==='light';save();look();show('me')},t);if(tema()===v)b.className='on'}
 add('Pronto',()=>dlg.close()).className='ok'};

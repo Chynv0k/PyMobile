@@ -1,1 +1,1 @@
-#tabs button:not(:last-child)::before{width:17px;height:17px;vertical-align:-3px;border-radius:0;background:url(snake.svg) center/contain no-repeat}
+#tabs button:not(:last-child)::before{width:22px;height:22px;filter:drop-shadow(0 2px 2px #000c);vertical-align:-6px;border-radius:0;background:url(snake.svg) center/contain no-repeat}
