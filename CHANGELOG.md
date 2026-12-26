@@ -8,3 +8,5 @@
 - Cobrinha das abas redesenhada, com sombra.
 - Cinco exemplos novos em "Mais prática".
 - 99 arquivos, para caber no envio do GitHub.
+- Logo sem fundo, sombras mais leves e cobrinha sem pontos amarelos.
+- Tela de perfil nova, com fundo fosco, números de uso e opção de remover a foto.
